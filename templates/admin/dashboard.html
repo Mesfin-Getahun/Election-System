@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h2 mb-1">Admin Dashboard</h1>
+        <p class="text-muted mb-0">Manage voters, elections, results, and security events.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('admin.elections') }}" class="btn btn-primary">Manage Elections</a>
+        <a href="{{ url_for('admin.results') }}" class="btn btn-outline-primary">View Results</a>
+        <a href="{{ url_for('admin.logs') }}" class="btn btn-outline-dark">System Logs</a>
+        <a href="{{ url_for('admin.settings') }}" class="btn btn-outline-secondary">Settings</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    {% for label, value in [('Pending Voters', stats.pending_voters), ('Approved Voters', stats.approved_voters), ('Active Elections', stats.active_elections), ('Votes Cast', stats.votes_cast)] %}
+        <div class="col-md-3">
+            <div class="brand-card rounded-4 p-3">
+                <div class="text-muted small">{{ label }}</div>
+                <div class="display-6 fw-bold">{{ value }}</div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="brand-card rounded-4 p-4">
+            <h2 class="h4 mb-3">Pending Registrations</h2>
+            {% if pending_voters %}
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Name</th>
+                                <th>Voter ID</th>
+                                <th>ID Number</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for voter in pending_voters %}
+                                <tr>
+                                    <td><img src="{{ url_for('static', filename=voter.photo_path) }}" alt="" class="avatar-preview"></td>
+                                    <td>{{ voter.full_name }}<div class="small text-muted">{{ voter.phone }}</div></td>
+                                    <td>{{ voter.voter_code }}</td>
+                                    <td>{{ voter.national_id }}</td>
+                                    <td class="d-flex gap-2">
+                                        <form method="post" action="{{ url_for('admin.approve_voter', voter_id=voter.id) }}">
+                                            <button class="btn btn-success btn-sm">Approve</button>
+                                        </form>
+                                        <form method="post" action="{{ url_for('admin.reject_voter', voter_id=voter.id) }}">
+                                            <button class="btn btn-outline-danger btn-sm">Reject</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted mb-0">No pending voter registrations.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="brand-card rounded-4 p-4 mb-4">
+            <h2 class="h4 mb-3">Elections</h2>
+            {% if elections %}
+                <div class="list-group list-group-flush">
+                    {% for election in elections %}
+                        <div class="list-group-item px-0">
+                            <div class="d-flex justify-content-between">
+                                <strong>{{ election.title }}</strong>
+                                <span class="badge {{ 'bg-success' if election.is_active else 'bg-secondary' }}">{{ 'Active' if election.is_active else 'Inactive' }}</span>
+                            </div>
+                            <div class="small text-muted">{{ election.candidates|length }} candidates</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted mb-0">No elections created yet.</p>
+            {% endif %}
+        </div>
+        <div class="brand-card rounded-4 p-4">
+            <h2 class="h4 mb-3">Recent Logs</h2>
+            {% if recent_logs %}
+                {% for log in recent_logs %}
+                    <div class="border-bottom py-2">
+                        <div class="fw-semibold">{{ log.event_type.replace('_', ' ').title() }}</div>
+                        <div class="small">{{ log.description }}</div>
+                        <div class="small text-muted">{{ log.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted mb-0">No logs recorded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

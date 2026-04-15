@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Voter Registration{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="brand-card rounded-4 p-4">
+            <h1 class="h3 mb-3">Voter Registration</h1>
+            <form method="post" enctype="multipart/form-data" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" name="full_name" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phone</label>
+                    <input type="text" class="form-control" name="phone" placeholder="+2547..." required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">National ID</label>
+                    <input type="text" class="form-control" name="national_id" placeholder="R/1234/45" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Photo</label>
+                    <input type="file" class="form-control" name="photo" accept=".png,.jpg,.jpeg,.gif" required>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-primary">Submit Registration</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

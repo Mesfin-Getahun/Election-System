@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="brand-card rounded-4 p-4">
+            <h1 class="h3 mb-3">Admin Login</h1>
+            <form method="post" class="row g-3">
+                <div class="col-12">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" name="username" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" name="password" required>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-primary w-100">Login as Admin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

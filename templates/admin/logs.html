@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}System Logs{% endblock %}
+{% block content %}
+<div class="brand-card rounded-4 p-4">
+    <h1 class="h3 mb-4">System Logs</h1>
+    {% if logs %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Actor</th>
+                        <th>IP</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                        <tr>
+                            <td><span class="badge text-bg-dark">{{ log.event_type }}</span></td>
+                            <td>{{ log.description }}</td>
+                            <td>{{ log.actor or '-' }}</td>
+                            <td>{{ log.ip_address or '-' }}</td>
+                            <td>{{ log.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted mb-0">No logs found.</p>
+    {% endif %}
+</div>
+{% endblock %}

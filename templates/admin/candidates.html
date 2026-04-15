@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Candidates{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="brand-card rounded-4 p-4">
+            <h1 class="h4 mb-3">Add Candidate</h1>
+            <p class="text-muted">{{ election.title }}</p>
+            <form method="post" enctype="multipart/form-data" class="row g-3">
+                <div class="col-12">
+                    <label class="form-label">Candidate Name</label>
+                    <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Manifesto</label>
+                    <textarea class="form-control" name="manifesto" rows="3"></textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Photo</label>
+                    <input type="file" class="form-control" name="photo" accept=".png,.jpg,.jpeg,.gif" required>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-primary w-100">Add Candidate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="brand-card rounded-4 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0">Candidate List</h2>
+                <a href="{{ url_for('admin.elections') }}" class="btn btn-outline-secondary btn-sm">Back to Elections</a>
+            </div>
+            {% if election.candidates %}
+                <div class="row g-3">
+                    {% for candidate in election.candidates %}
+                        <div class="col-md-6">
+                            <div class="border rounded-4 p-3 h-100">
+                                <img src="{{ url_for('static', filename=candidate.photo_path) }}" alt="" class="candidate-photo mb-3">
+                                <h3 class="h5">{{ candidate.name }}</h3>
+                                <p class="text-muted small">{{ candidate.manifesto or 'No manifesto added.' }}</p>
+                                <form method="post" action="{{ url_for('admin.delete_candidate', candidate_id=candidate.id) }}">
+                                    <button class="btn btn-outline-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted mb-0">No candidates have been added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

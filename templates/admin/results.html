@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Election Results{% endblock %}
+{% block content %}
+<div class="brand-card rounded-4 p-4">
+    <h1 class="h3 mb-4">Election Results</h1>
+    {% if elections %}
+        {% for election in elections %}
+            <div class="border rounded-4 p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h2 class="h5 mb-1">{{ election.title }}</h2>
+                        <div class="small text-muted">Total votes: {{ results_map[election.id].total_votes }}</div>
+                    </div>
+                    <span class="badge {{ 'bg-success' if election.is_active else 'bg-secondary' }}">{{ 'Active' if election.is_active else 'Closed' }}</span>
+                </div>
+                {% if results_map[election.id].rows %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Votes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for name, count in results_map[election.id].rows %}
+                                    <tr>
+                                        <td>{{ name }}</td>
+                                        <td>{{ count }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">No results yet.</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted mb-0">No elections available.</p>
+    {% endif %}
+</div>
+{% endblock %}

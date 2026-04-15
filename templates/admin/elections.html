@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Manage Elections{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="brand-card rounded-4 p-4">
+            <h1 class="h4 mb-3">Create Election</h1>
+            <form method="post" action="{{ url_for('admin.create_election') }}" class="row g-3">
+                <div class="col-12">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" name="title" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="description" rows="3"></textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Start Date</label>
+                    <input type="datetime-local" class="form-control" name="start_date" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">End Date</label>
+                    <input type="datetime-local" class="form-control" name="end_date" required>
+                </div>
+                <div class="col-12 form-check ms-1">
+                    <input type="checkbox" class="form-check-input" name="is_active" checked>
+                    <label class="form-check-label">Active now</label>
+                </div>
+                <div class="col-12">
+                    <button class="btn btn-primary w-100">Create Election</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="brand-card rounded-4 p-4">
+            <h1 class="h4 mb-3">Election List</h1>
+            {% if elections %}
+                {% for election in elections %}
+                    <div class="border rounded-4 p-3 mb-3">
+                        <form method="post" action="{{ url_for('admin.update_election', election_id=election.id) }}" class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Title</label>
+                                <input type="text" class="form-control" name="title" value="{{ election.title }}" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Start</label>
+                                <input type="datetime-local" class="form-control" name="start_date" value="{{ election.start_date.strftime('%Y-%m-%dT%H:%M') }}" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">End</label>
+                                <input type="datetime-local" class="form-control" name="end_date" value="{{ election.end_date.strftime('%Y-%m-%dT%H:%M') }}" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" name="description" rows="2">{{ election.description }}</textarea>
+                            </div>
+                            <div class="col-12 form-check ms-1">
+                                <input type="checkbox" class="form-check-input" name="is_active" {% if election.is_active %}checked{% endif %}>
+                                <label class="form-check-label">Election active</label>
+                            </div>
+                            <div class="col-12 d-flex flex-wrap gap-2">
+                                <button class="btn btn-primary btn-sm">Update</button>
+                                <a href="{{ url_for('admin.manage_candidates', election_id=election.id) }}" class="btn btn-outline-primary btn-sm">Candidates</a>
+                            </div>
+                        </form>
+                        <form method="post" action="{{ url_for('admin.delete_election', election_id=election.id) }}" class="mt-2">
+                            <button class="btn btn-outline-danger btn-sm" onclick="return confirm('Delete this election and all candidates/votes?');">Delete</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted mb-0">No elections found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
